@@ -53,12 +53,26 @@ def detail(request, pk):
 def products(request):
 
     q = request.GET.get('q') if request.GET.get('q') != None else ''
-    category_query = request.GET.get('category')
-    print(category_query)
+    cat = request.GET.get('cat')
+
     # request.POST.get('q')
  
 
-    products = Product.objects.filter(title__contains = q)
+    products = Product.objects.filter(title__icontains = q)
+    if cat == 'all':
+        pass
+
+    elif cat:
+        products = products.filter(category__title = cat)
+
+    # if price_lt:
+    #     products.filter(prise__lte = price_lt)
+
+    # if price_gt:
+    #     products.filter(prise__gte = price_gt)
+    # if tag:
+    #     products.filter(tag=tag)
+
 
     categories = Category.objects.all()
     context = {

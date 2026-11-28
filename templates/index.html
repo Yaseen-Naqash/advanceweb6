@@ -1,69 +1,10 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    {% load static %}
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="{% static 'css/style.css' %}" />
-    <link rel="stylesheet" href="assets/style/responsive.css" />
-    <title>Document</title>
-    <style>
-      .contact-us{
-        position: fixed;
-        right: 50px;
-        bottom: 50px;
-        background-color: green;
-        color: white;
-        padding: 8px;
-        border-radius: 30px;
-        font-size: 38px;
-      }
+{% extends 'base.html' %}
 
-    </style>
-  </head>
-  <body>
-    <a class="contact-us" href="">Contact</a>
-    <!-- Hamber menu -->
-    <div id="hamber_body">
-      <nav>
-        <ul class="hamber_nav">
-          <li><a href="index.html">Home</a></li>
-          <li><a href="#">Products</a></li>
-          <li><a href="#">Categories</a></li>
-          <li><a href="pages/contact-us.html">Contact us</a></li>
-        </ul>
-      </nav>
-    </div>
+    {% block content %}
+   {% load static %}
 
-    <!-- Header -->
-    <header>
-      <div class="container">
-        <nav>
-          <div class="header_wrapper">
-            <img src="{% static 'assets/logo.svg' %}" alt="Site logo" />
-              {% for item in MyList %}
 
-              <li><a href="">{{item}}</a></li>
-
-              {% endfor %}
-            
-
-            
-            <div class="header_btns">
-              {% if isLogin %}
-              <button class="account_btn">{{name}}</button>
-              {% else %}
-              <button class="account_btn">Login | sign up</button>
-              {% endif %}
-              <button id="hamber_btn">
-                <img src="{% static 'assets/icons/menus.png' %}" alt="hamber_menu" />
-              </button>
-            </div>
-          </div>
-        </nav>  
-      </div>
-    </header>
-
+    {% include "nav.html" %}
     <main>
       <!-- Intro -->
       <section class="intro">
@@ -205,7 +146,7 @@
           </div>
           <div class="footer_part">
             <div class="footer_logo">
-              <img src="{% static 'assets/logo.svg" alt="footer-site-logo" />
+              <img src="{% static 'assets/logo.svg' %}"/>
             </div>
           </div>
         </div>
@@ -232,6 +173,8 @@
       </div>
     </footer>
 
+    {% endblock %}
+
+    {% block extra_js %}
     <script src="js/script.js"></script>
-  </body>
-</html>
+    {% endblock %}

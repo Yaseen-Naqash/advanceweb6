@@ -1,11 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
+    {% load static %}
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <!-- Style.css is assumed to be the same as the list view -->
     <link rel="stylesheet" href="css/style.css" />
     <title>Product Detail · Store</title>
+        <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+    <link rel="stylesheet" href="assets/style/responsive.css" />
     <style>
       /* ----- base & reset (same as list view, minimal) ----- */
       * {
@@ -510,44 +513,8 @@
     </style>
   </head>
   <body>
-    <a class="contact-us" href="#">Contact</a>
 
-    <!-- Hamber menu (same as list view, but static – no toggle js) -->
-    <div id="hamber_body">
-      <nav>
-        <ul class="hamber_nav">
-          <li><a href="index.html">Home</a></li>
-          <li><a href="#">Products</a></li>
-          <li><a href="#">Categories</a></li>
-          <li><a href="pages/contact-us.html">Contact us</a></li>
-        </ul>
-      </nav>
-    </div>
-
-    <!-- Header – static version, no django tags, but same class names -->
-    <header>
-      <div class="container">
-        <nav>
-          <div class="header_wrapper">
-            <!-- logo (static path) -->
-            <img src="assets/logo.svg" alt="Site logo" />
-            <!-- we replace the loop with static list items matching your theme -->
-            <li><a href="#">Home</a></li>
-            <li><a href="#">Products</a></li>
-            <li><a href="#">Categories</a></li>
-            <li><a href="#">Contact</a></li>
-
-            <div class="header_btns">
-              <!-- static login state: show "Login | sign up" -->
-              <button class="account_btn">Login | sign up</button>
-              <button id="hamber_btn">
-                <img src="assets/icons/menus.png" alt="hamber_menu" />
-              </button>
-            </div>
-          </div>
-        </nav>
-      </div>
-    </header>
+    {% include 'nav.html' %}
 
     <main>
       <!-- PRODUCT DETAIL SECTION (new page content) -->

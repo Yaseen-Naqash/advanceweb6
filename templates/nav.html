@@ -1,0 +1,41 @@
+    <!-- Hamber menu -->
+     {% load static %}
+    <div id="hamber_body">
+      <nav>
+        <ul class="hamber_nav">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="#">Products</a></li>
+          <li><a href="#">Categories</a></li>
+          <li><a href="pages/contact-us.html">Contact us</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <!-- Header -->
+    <header>
+      <div class="container">
+        <nav>
+          <div class="header_wrapper">
+            <img src="{% static 'assets/logo.svg' %}" alt="Site logo" />
+              {% for item in MyList %}
+
+              <li><a href="">{{item}}</a></li>
+
+              {% endfor %}
+            
+
+            
+            <div class="header_btns">
+              {% if isLogin %}
+              <button class="account_btn">{{name}}</button>
+              {% else %}
+              <button class="account_btn">Login | sign up</button>
+              {% endif %}
+              <button id="hamber_btn">
+                <img src="{% static 'assets/icons/menus.png' %}" alt="hamber_menu" />
+              </button>
+            </div>
+          </div>
+        </nav>  
+      </div>
+    </header>

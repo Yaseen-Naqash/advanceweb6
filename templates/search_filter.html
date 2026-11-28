@@ -439,7 +439,7 @@
       <div class="toolbar">
         <!-- Search form (GET method, JS disabled – handled by Django later) -->
         <form
-        style="height: fit-content;"
+            style="height: fit-content;"
           action=""
           method="GET"
           style="display: flex; justify-content: space-between; width: 100%; flex-direction: column;"
@@ -457,7 +457,6 @@
               <i class="fas fa-arrow-left"></i>
               جستجو
             </button>
-            <input type="hidden" name="category" value="{{category.title}}" />
           </div>
 
           <!-- Filter buttons (radio-like behavior using CSS only – just visual, no active state toggle via JS) 
@@ -465,12 +464,12 @@
           <div class="filter-group" aria-label="فیلتر بر اساس پلتفرم">
             <span><i class="fas fa-sliders-h"></i> فیلتر:</span>
 
-            <button class="filter-btn active" type="button">
+            <button class="filter-btn active" type="submit" name="cat" value="all">
               <i class="fas fa-th-large"></i> همه
             </button>
             {% for category in categories %}
 
-            <button class="filter-btn" type="button">
+            <button class="filter-btn" type="submit" name="cat" value="{{category.title}}">
               <i class="fab fa-windows"></i> {{category.title}}
             </button>
 
@@ -485,7 +484,7 @@
         <!-- Product 1 -->
         <article class="product-card">
           <div class="product-image">
-            <span class="platform-badge">PC</span>
+            <span class="platform-badge">{{ product.category }}</span>
 
             {% if product.image %}
             <img
