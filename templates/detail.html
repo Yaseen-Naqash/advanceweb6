@@ -525,7 +525,12 @@
             <div class="detail-gallery">
               <div class="main-image">
                 <!-- static product image (replace with real asset) -->
+                 {% if product.image %}
                 <img src="{{ product.image.url }}" alt="Premium Sneaker" />
+                {% else %}
+                <img src="{% static 'assets/noimage.png' %}" alt="Premium Sneaker" />
+
+                {% endif %}
               </div>
               <div class="thumb-grid">
                 <div class="thumb active">
