@@ -5,6 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Simple Register · No JS</title>
   <style>
+
+
+
+
     /* global reset & base */
     * {
       margin: 0;
@@ -227,9 +231,228 @@
         gap: 1.2rem;
       }
     }
+
+    /* ====== Container (top-right toast stack) ====== */
+.dj-messages {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: .75rem;
+  width: min(380px, calc(100vw - 2rem));
+  pointer-events: none; /* let clicks pass through empty area */
+}
+
+/* ====== Base toast ====== */
+.dj-message {
+  --bg: #ffffff;
+  --fg: #1f2937;
+  --accent: #3b82f6;
+  --border: #e5e7eb;
+
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: .75rem;
+  padding: .875rem 1rem;
+  overflow: hidden;
+  pointer-events: auto;
+
+  background: var(--bg);
+  color: var(--fg);
+  border-left: 4px solid var(--accent);
+  border-radius: .5rem;
+  box-shadow: 0 10px 25px -5px rgba(0,0,0,.15), 0 8px 10px -6px rgba(0,0,0,.1);
+
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: .9rem;
+  line-height: 1.4;
+
+  transform: translateX(120%);
+  opacity: 0;
+  animation: dj-slide-in .35s cubic-bezier(.21,1.02,.73,1) forwards;
+}
+
+.dj-message.is-hiding {
+  animation: dj-slide-out .3s ease forwards;
+}
+
+@keyframes dj-slide-in {
+  to { transform: translateX(0); opacity: 1; }
+}
+@keyframes dj-slide-out {
+  to { transform: translateX(120%); opacity: 0; }
+}
+
+/* ====== Icon ====== */
+.dj-message__icon {
+  flex: 0 0 auto;
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--accent);
+  margin-top: .1rem;
+}
+.dj-message__icon svg { width: 100%; height: 100%; display: block; }
+
+/* ====== Body ====== */
+.dj-message__body { flex: 1 1 auto; min-width: 0; }
+.dj-message__text {
+  margin: 0;
+  color: var(--fg);
+  word-break: break-word;
+}
+
+/* ====== Close ====== */
+.dj-message__close {
+  flex: 0 0 auto;
+  background: transparent;
+  border: none;
+  padding: .15rem;
+  margin: -.15rem -.25rem 0 0;
+  width: 1.15rem;
+  height: 1.15rem;
+  color: var(--fg);
+  opacity: .5;
+  cursor: pointer;
+  transition: opacity .15s ease, transform .15s ease;
+}
+.dj-message__close:hover { opacity: 1; transform: scale(1.1); }
+.dj-message__close svg { width: 100%; height: 100%; display: block; }
+
+/* ====== Progress bar (auto-hide timer) ====== */
+.dj-message__progress {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  width: 100%;
+  background: var(--accent);
+  opacity: .6;
+  transform-origin: left center;
+  animation: dj-progress linear forwards;
+}
+@keyframes dj-progress {
+  from { transform: scaleX(1); }
+  to   { transform: scaleX(0); }
+}
+
+/* ====== Variants ====== */
+.dj-message--success {
+  --accent: #10b981;
+  --bg: #ecfdf5;
+  --fg: #064e3b;
+  --border: #a7f3d0;
+}
+.dj-message--error {
+  --accent: #ef4444;
+  --bg: #fef2f2;
+  --fg: #7f1d1d;
+  --border: #fecaca;
+}
+.dj-message--warning {
+  --accent: #f59e0b;
+  --bg: #fffbeb;
+  --fg: #78350f;
+  --border: #fde68a;
+}
+.dj-message--info,
+.dj-message--debug {
+  --accent: #3b82f6;
+  --bg: #eff6ff;
+  --fg: #1e3a8a;
+  --border: #bfdbfe;
+}
+.dj-message--debug {
+  --accent: #6b7280;
+  --bg: #f9fafb;
+  --fg: #374151;
+  --border: #e5e7eb;
+}
+
+/* ====== Mobile: full-width bottom stack ====== */
+@media (max-width: 480px) {
+  .dj-messages {
+    top: auto;
+    bottom: 1rem;
+    right: 1rem;
+    left: 1rem;
+    width: auto;
+  }
+  .dj-message { font-size: .875rem; }
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .dj-message,
+  .dj-message.is-hiding,
+  .dj-message__progress { animation: none !important; opacity: 1; transform: none; }
+}
   </style>
 </head>
 <body>
+{% if messages %}
+<div id="dj-messages" class="dj-messages" role="region" aria-label="Notifications">
+  {% for message in messages %}
+    <div class="dj-message dj-message--{{ message.tags|default:'info' }}"
+         role="alert"
+         data-autohide="true">
+      <div class="dj-message__icon" aria-hidden="true">
+        {% if message.tags == 'success' %}
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+               stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 6 9 17l-5-5"/>
+          </svg>
+        {% elif message.tags == 'error' %}
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+               stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="15" y1="9" x2="9" y2="15"/>
+            <line x1="9" y1="9" x2="15" y2="15"/>
+          </svg>
+        {% elif message.tags == 'warning' %}
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+               stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+            <line x1="12" y1="9" x2="12" y2="13"/>
+            <line x1="12" y1="17" x2="12.01" y2="17"/>
+          </svg>
+        {% elif message.tags == 'debug' %}
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+               stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="4 17 10 11 4 5"/>
+            <line x1="12" y1="19" x2="20" y2="19"/>
+          </svg>
+        {% else %}
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+               stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="12" y1="16" x2="12" y2="12"/>
+            <line x1="12" y1="8" x2="12.01" y2="8"/>
+          </svg>
+        {% endif %}
+      </div>
+
+      <div class="dj-message__body">
+        <p class="dj-message__text">{{ message }}</p>
+      </div>
+
+      <button type="button"
+              class="dj-message__close"
+              aria-label="Dismiss notification">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+             stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+
+      <span class="dj-message__progress" aria-hidden="true"></span>
+    </div>
+  {% endfor %}
+</div>
+{% endif %}
   <div class="register-card">
     <h1>Create account</h1>
     <div class="subhead">Join us — it only takes a minute</div>
@@ -239,7 +462,8 @@
       Uses standard form submission (method="post").
       Replace `action` with your registration endpoint for real use.
     -->
-    <form class="register-form" method="post" action="">
+    <form class="register-form" method="POST" action="">
+      {% csrf_token %}
       <!-- first & last name row -->
       <div class="row">
         <div class="input-group">
@@ -250,8 +474,7 @@
             name="firstname" 
             placeholder="Jane" 
             autocomplete="given-name"
-            required
-            minlength="2"
+
           >
         </div>
         <div class="input-group">
@@ -262,8 +485,7 @@
             name="lastname" 
             placeholder="Doe" 
             autocomplete="family-name"
-            required
-            minlength="2"
+
           >
         </div>
       </div>
@@ -277,7 +499,6 @@
           name="email" 
           placeholder="jane@example.com" 
           autocomplete="email"
-          required
         >
         <div class="field-hint">We'll never share your email.</div>
       </div>
@@ -291,8 +512,6 @@
           name="username" 
           placeholder="janedoe" 
           autocomplete="username"
-          required
-          minlength="3"
           pattern="[A-Za-z0-9_\-]+"
           title="Only letters, numbers, underscores, and hyphens are allowed."
         >
@@ -306,13 +525,13 @@
           type="password" 
           id="password" 
           name="password" 
-          placeholder="••••••••" 
+          placeholder="••••••••"
           autocomplete="new-password"
-          required
-          minlength="8"
         >
         <div class="field-hint">Minimum 8 characters</div>
       </div>
+
+     
 
       <!-- confirm password -->
       <div class="input-group">
@@ -323,8 +542,7 @@
           name="confirm_password" 
           placeholder="••••••••" 
           autocomplete="new-password"
-          required
-          minlength="8"
+
         >
         <div class="field-hint">Must match your password</div>
         <!-- 

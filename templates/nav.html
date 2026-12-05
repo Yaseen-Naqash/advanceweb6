@@ -26,11 +26,7 @@
 
             
             <div class="header_btns">
-              {% if isLogin %}
-              <button class="account_btn">{{name}}</button>
-              {% else %}
-              <button class="account_btn">Login | sign up</button>
-              {% endif %}
+              <a href="{% url 'register_url' %}" class="account_btn">Login | sign up</a>
               <button id="hamber_btn">
                 <img src="{% static 'assets/icons/menus.png' %}" alt="hamber_menu" />
               </button>

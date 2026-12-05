@@ -3,7 +3,14 @@ from django.contrib.auth.models import AbstractUser
 
 # Create your models here.
 class User(AbstractUser):
+    GENDER = [
+        ('0','male'),
+        ('1','female'),
+
+    ]
     phone = models.CharField(max_length=13, null=True)
+    gender = models.CharField(max_length=1, choices=GENDER, null=True)
+
 
 
 
@@ -45,7 +52,7 @@ class Product(models.Model):
 
 class Category(models.Model):
     title = models.CharField(max_length=127, null=True, blank=True)
-    
+    # parent_category = models.ForeignKey('Category', null=True)
     def __str__(self):
         return self.title
 

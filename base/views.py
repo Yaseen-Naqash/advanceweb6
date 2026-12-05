@@ -1,6 +1,12 @@
-from django.shortcuts import render
-from .models import Product, Category
+from django.shortcuts import render, redirect
+from .models import Product, Category, User
+from django.contrib import messages
+import re
+
+
 # Create your views here.
+
+
 
 def home(request):
 
@@ -80,3 +86,56 @@ def products(request):
         'categories' : categories
     }
     return render(request, 'search_filter.html', context)
+
+
+def register_page(request):
+
+    password_regex = re.compile(r'^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&#^()_\-+=])[A-Za-z\d@$!%*?&#^()_\-+=]{8,}$')
+
+    if request.method == 'POST':
+        firstname = request.POST.get('firstname')
+        lastname = request.POST.get('lastname')
+        username = request.POST.get('username')
+        email = request.POST.get('email')
+        password = request.POST.get('password')
+        confirm_password = request.POST.get('confirm_password')
+
+        if password != confirm_password and not password_regex.match(password):
+
+            messages.error(request, 'password shojma mored dare')
+            messages.error(request, 'in ye errore')
+            return redirect('register_url')
+
+        elif False:
+            messages.error(request, 'message text')
+            return redirect('home_url')
+            pass
+        elif False:
+            pass
+        elif False:
+        
+            pass
+        else: 
+            User.objects.create(
+                username = username,
+                first_name = firstname,
+                last_name = lastname,
+                email = email,
+                password = password
+
+            )
+
+            messages.success(request, 'user created!')
+            return redirect('login_url')
+
+
+
+
+
+
+    
+    return render(request, 'register.html')
+
+
+def login_page(request):
+    return render(request, 'login.html')
