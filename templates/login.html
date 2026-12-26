@@ -424,18 +424,18 @@
       The action is empty → submits to the same page (for demo).
       For real use, replace action with your login endpoint.
     -->
-    <form class="login-form" method="post" action="">
+    <form class="login-form" method="POST" action="">
+      {% csrf_token %}
       <!-- username field -->
       <div class="input-group">
         <label for="username">Username</label>
         <input 
-          type="text" 
+          type="text"
           id="username" 
           name="username" 
           placeholder="e.g., johndoe" 
           autocomplete="username"
-          required
-          minlength="3"
+
         >
         <div class="field-hint">At least 3 characters</div>
       </div>
@@ -449,8 +449,7 @@
           name="password" 
           placeholder="••••••••" 
           autocomplete="current-password"
-          required
-          minlength="6"
+
         >
         <div class="field-hint">Minimum 6 characters</div>
       </div>

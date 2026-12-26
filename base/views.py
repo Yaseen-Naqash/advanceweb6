@@ -3,6 +3,8 @@ from .models import Product, Category, User
 from django.contrib import messages
 import re
 
+from django.contrib.auth import login, logout, authenticate
+
 
 # Create your views here.
 
@@ -122,7 +124,6 @@ def register_page(request):
                 last_name = lastname,
                 email = email,
                 password = password
-
             )
 
             messages.success(request, 'user created!')
@@ -138,4 +139,29 @@ def register_page(request):
 
 
 def login_page(request):
+
+
+
+    if request.method == 'POST':
+
+        username = request.POST.get('username')
+        password = request.POST.get('password')
+
+        user = authenticate(username=username, password=password)
+
+        if user is not None:
+
+            login(request, user)
+            messages.success(request, 'you are logged in!')
+            return redirect('home_url')
+
+        else : 
+            
+            messages.error(request, 'username or password is incorrect!')
+            return redirect('login_url')
+
+
+
+
+
     return render(request, 'login.html')
